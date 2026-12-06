@@ -11,7 +11,9 @@ configuration:
   analytics: null
   locale: zh-CN
   # GitHub Pages 地址：<用户名>.github.io/<仓库名>；自定义域名时改成域名本身
-  baseUrl: biglau.github.io/knowledge-base
+  # 注意：这里必须与 scripts/publish.ps1 里的 $BaseUrl 一致，
+  # 否则 canonical / og:url / sitemap / RSS 里的绝对地址会指向别的域名。
+  baseUrl: afoost.github.io/knowledge-base
   ignorePatterns:
     - private
     - templates
@@ -79,7 +81,7 @@ plugins:
       links:
         GitHub: null
         Discord Community: null
-        知识库首页: "https://biglau.github.io/knowledge-base/"
+        知识库首页: "https://afoost.github.io/knowledge-base/"
   # 站点标题用中文
   - source: "@quartz-community/page-title"
     enabled: true

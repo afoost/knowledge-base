@@ -3,8 +3,12 @@
 把本机 Obsidian 知识库 `D:\个人知识库` 发布成网站，静态托管在 GitHub Pages。
 
 - 构建工具：[Quartz v5](https://quartz.jzhao.xyz) v5.5.0
-- 站点地址：<https://biglau.github.io/knowledge-base/>
+- 站点地址：<https://afoost.github.io/knowledge-base/>
+- 仓库：<https://github.com/afoost/knowledge-base>
 - 部署方式：GitHub Actions（`.github/workflows/deploy.yml`），推送到 `main` 分支即自动构建发布
+
+> 站点身份（GitHub 用户名 / 仓库名 / baseUrl）的唯一事实来源在
+> 项目目录的 `scripts/publish.ps1` 顶部，不在本文件。
 
 ## 目录结构
 
