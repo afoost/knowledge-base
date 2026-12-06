@@ -69,11 +69,16 @@ plugins:
   # 后果超出预期。只有用自定义域名（自己的域名）时才应该启用。
   - source: "@quartz-community/cname"
     enabled: false
-  # 页脚改成自己的链接
+  # 页脚改成自己的链接。
+  # 注意：extends 的合并是「键值合并」，options.links 是 map，
+  # 上游默认的 GitHub / Discord Community 两条会被保留、而不是被整体替换。
+  # 想清掉某一条，必须把它显式写成 null（null = 删除该键，插件自己的默认值接管）。
   - source: "@quartz-community/footer"
     enabled: true
     options:
       links:
+        GitHub: null
+        Discord Community: null
         知识库首页: "https://biglau.github.io/knowledge-base/"
   # 站点标题用中文
   - source: "@quartz-community/page-title"
