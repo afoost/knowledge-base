@@ -52,7 +52,8 @@ npx quartz build --serve --port 8080
 或者用静态服务器预览构建产物（更接近 GitHub Pages 的行为，包括无 `.html` 后缀的路径）：
 
 ```powershell
-node scripts\static-server.mjs quartz\public 8100
+node scripts\static-server.mjs quartz\public 8100 /knowledge-base
+# 然后访问 http://localhost:8100/knowledge-base/
 ```
 
 ### 3. 推送部署
@@ -64,7 +65,20 @@ git commit -m "内容更新"
 git push origin main
 ```
 
-GitHub Actions 会自动构建并发布到 GitHub Pages。
+GitHub Actions 会自动构建并发布到 GitHub Pages（约 2–3 分钟）。
+
+> 更省事的是用项目根目录的 `scripts\publish.ps1`——它会一次做完
+> 同步知识库 → 校验 `baseUrl` 与仓库地址一致 → 提交 → 推送。
+
+### 已上线的地址
+
+- 站点：<https://afoost.github.io/knowledge-base/>
+- 仓库：<https://github.com/afoost/knowledge-base>
+- 构建日志：<https://github.com/afoost/knowledge-base/actions>
+
+> **URL 形态**：Quartz 生成 `page.html`（文件）而非 `page/index.html`（目录），
+> 站内链接都是**无尾斜杠**形式。实测 GitHub Pages：无尾斜杠 `200` 零重定向，
+> 带尾斜杠 `308` 重定向到无尾斜杠。**不要给站内链接加尾斜杠。**
 
 ## 关键配置说明
 
