@@ -3,7 +3,10 @@ name: 部署 Quartz 站点到 GitHub Pages
 on:
   push:
     branches:
-      - v5
+      # 部署分支是 main（orphan 分支，从上游 v5 独立出来）。
+      # 这里的分支名必须与实际推送的分支一致，否则工作流不会触发，
+      # 表现为「推送成功但 Actions 运行数为 0」。
+      - main
   workflow_dispatch:
 
 permissions:
