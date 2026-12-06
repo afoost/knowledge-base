@@ -1,0 +1,76 @@
+@use "./variables.scss" as *;
+
+// ---------------------------------------------------------------------------
+//  中文站点排版优化
+// ---------------------------------------------------------------------------
+//  注意：Quartz 的基础样式用 `font-family: var(--bodyFont)` 等 CSS 变量控制字体，
+//  在这里直接写 `body { font-family: ... }` 会被基础样式里的变量声明覆盖掉
+//  （同优先级，后者胜）。正确做法是改写变量本身。
+//
+//  字体来源：configuration.theme.typography 指定 "Noto Sans SC"，
+//  configuration.theme.cdnCaching: false 触发 selfHosted 模式 ——
+//  构建时从 Google Fonts 下载 woff2 随站点分发，访问时不依赖 fonts.googleapis.com。
+
+:root {
+  // 中文正文/标题：Noto Sans SC 为主，后面跟系统中文字体做兜底。
+  // 任何一个字重缺失都回退到系统字体，不会出现"部分字重没有字形"的情况。
+  --bodyFont: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+  --headerFont: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+  --titleFont: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+  --codeFont: "JetBrains Mono", "Cascadia Code", "Consolas",
+    "Microsoft YaHei Mono", monospace;
+}
+
+// Obsidian 兼容变量（Quartz 的主题插件会读这些）
+html body {
+  --font-text: var(--bodyFont);
+  --font-interface: var(--bodyFont);
+  --font-monospace: var(--codeFont);
+}
+
+// 中文正文需要比拉丁文更松的行距与字距，否则密排会糊成一片
+p,
+li {
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+}
+
+// 中文标题在较紧行高下更容易截断，单独放宽
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+
+// 中文段落首行缩进两字（仅正文段落，不影响列表与引用）
+.article > p {
+  text-indent: 2em;
+}
+
+// 代码块在中文内容里可能很长，允许横向滚动而不是撑破布局
+pre {
+  overflow-x: auto;
+}
+
+// 表格内的中文换行更友好
+table td,
+table th {
+  word-break: break-word;
+}
+
+// 标题锚点偏移，避免被顶部固定栏遮挡
+:target {
+  scroll-margin-top: 2rem;
+}
+
+// 行内代码在中文里容易过宽，限制最大宽度
+code {
+  word-break: break-word;
+}

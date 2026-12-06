@@ -1,0 +1,29 @@
+# Quartz 构建产物与依赖
+node_modules
+public
+prof
+tsconfig.tsbuildinfo
+.quartz-cache
+.quartz/
+.quartz/plugins/
+.turbo/
+quartz/cli/tui/dist/
+
+# Obsidian 本地配置（不进版本库）
+.obsidian
+
+# 私密目录：ignorePatterns 已排除，.gitignore 再挡一层，防止误提交
+private/
+templates/
+
+# 本机脚本与临时产物
+.tmp-*
+*.log
+serve.log
+
+# 系统与编辑器噪音
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

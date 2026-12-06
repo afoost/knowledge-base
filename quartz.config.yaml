@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+# 本项目配置基于 Quartz v5 默认配置，仅覆盖需要改动的项。
+extends: default
+
+configuration:
+  pageTitle: "biglau 的知识库"
+  pageTitleSuffix: ""
+  enableSPA: true
+  enablePopovers: true
+  prefetch: viewport
+  analytics: null
+  locale: zh-CN
+  # GitHub Pages 地址：<用户名>.github.io/<仓库名>；自定义域名时改成域名本身
+  baseUrl: biglau.github.io/knowledge-base
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+    - ".workbuddy"
+  theme:
+    # 字体来源：local = 不从 Google Fonts 拉任何字体文件。
+    # 实测 selfHosted 模式会下载整套 Noto Sans SC 的 TTF（3 个字重共 30 MB），
+    # 因为构建时用的是 Node 的 fetch（没有浏览器 UA），拿不到 unicode-range 分片的 woff2。
+    # 中文站点改用系统字体栈：Windows 微软雅黑 / macOS PingFang SC / Linux Noto Sans CJK，
+    # 零字体流量，首屏更快，也不依赖 fonts.googleapis.com（国内不可达）。
+    fontOrigin: local
+    cdnCaching: false
+    typography:
+      header: Noto Sans SC
+      body: Noto Sans SC
+      code: JetBrains Mono
+    colors:
+      lightMode:
+        light: "#fbfbfd"
+        lightgray: "#e6e6ec"
+        gray: "#6b6b76"
+        darkgray: "#4a4a55"
+        dark: "#22222a"
+        secondary: "#2f6b8f"
+        tertiary: "#4f8f7a"
+        highlight: rgba(47, 107, 143, 0.12)
+        textHighlight: "#fff23688"
+      darkMode:
+        light: "#16161a"
+        lightgray: "#33333a"
+        gray: "#83838f"
+        darkgray: "#d2d2da"
+        dark: "#ececf1"
+        secondary: "#7fb0cc"
+        tertiary: "#84b39f"
+        highlight: rgba(127, 176, 204, 0.16)
+        textHighlight: "#b3aa0288"
+  links:
+    markdownLinkResolution: shortest
+  contentIndex:
+    enableSiteMap: true
+    enableRSS: true
+
+plugins:
+  # 不启用 Quartz 主题插件，用上面自定的配色（themes/core 会接管 Obsidian 主题变量）
+  - source: "@quartz-themes/core"
+    enabled: false
+  # 中文站点不需要社交图床（og-image 会去请求外部服务）
+  - source: "@quartz-community/og-image"
+    enabled: false
+  # CNAME 插件会把 baseUrl 的主机名写进 public/CNAME。
+  # 部署到 <用户名>.github.io/<仓库名> 时主机名是 <用户名>.github.io —— 那是用户的
+  # 个人主页域名，把它写进 CNAME 会让 GitHub Pages 把整个个人主页域名解析到本仓库，
+  # 后果超出预期。只有用自定义域名（自己的域名）时才应该启用。
+  - source: "@quartz-community/cname"
+    enabled: false
+  # 页脚改成自己的链接
+  - source: "@quartz-community/footer"
+    enabled: true
+    options:
+      links:
+        知识库首页: "https://biglau.github.io/knowledge-base/"
+  # 站点标题用中文
+  - source: "@quartz-community/page-title"
+    enabled: true
+    layout:
+      position: left
+      priority: 10
